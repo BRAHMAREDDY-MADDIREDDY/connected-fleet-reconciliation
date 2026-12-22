@@ -8,7 +8,7 @@ An AI-assisted learning prototype that reconciles device, SIM, customer and invo
 
 ## Interactive demo
 
-[Try the month-by-month reconciliation demo](https://brahma-reddy-data-ai.placidember65.chatgpt.site/#fleet). This browser-local JavaScript implementation mirrors the Python/SQLite reconciliation behavior using the same synthetic fixtures; it does not run SQLite in the browser.
+[Try the month-by-month reconciliation demo](https://brahmareddy-maddireddy.github.io/#fleet). This browser-local JavaScript implementation mirrors the Python/SQLite reconciliation behavior using the same synthetic fixtures; it does not run SQLite in the browser.
 
 ## Run locally
 
