@@ -6,6 +6,10 @@ An AI-assisted learning prototype that reconciles device, SIM, customer and invo
 
 **Provenance:** This project and all input data were created with OpenAI assistant assistance. It uses no CLS/MDA records, real device or SIM identifiers, subscriber information, or invoices. It is not affiliated with any employer. Results below are observed fixture behavior, not business impact or production benchmarks.
 
+## Interactive demo
+
+[Try the month-by-month reconciliation demo](https://brahma-reddy-data-ai.placidember65.chatgpt.site/#fleet). This browser-local JavaScript implementation mirrors the Python/SQLite reconciliation behavior using the same synthetic fixtures; it does not run SQLite in the browser.
+
 ## Run locally
 
 Requires Python 3.9+ (standard library only). From the repository directory:
