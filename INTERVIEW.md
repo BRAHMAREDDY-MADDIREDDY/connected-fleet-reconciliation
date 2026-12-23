@@ -14,3 +14,30 @@
 - **Could two lines be legitimate?** Yes. Some plans have recurring and one-time charge components. This fixture has no charge type and can only flag multiplicity for review.
 - **How would you make it production-ready?** Enforce source completeness and delivery cutoffs, model effective dates, handle corrected lines and late arrivals, keep immutable source provenance and monitor exceptions by rule and source. At Spark scale, partition large invoice tables by month and check join skew; test those decisions against real distributions before claiming gains.
 - **What did you actually do?** This is an AI-assisted prototype. Describe only work you personally ran, inspected, changed or can explain. Do not present these toy findings as employer data or production experience.
+
+## Migration validation exercise
+
+Imagine a reporting platform is being migrated. Before switching users to the new platform, compare reports at the same billing period and business grain; do not compare one month's total against another. This small project demonstrates why that matters.
+
+From the repository root, run:
+
+```bash
+python3 reconcile.py --month 2027-01 > january.json
+python3 reconcile.py --month 2027-02 > february.json
+python3 -m unittest -v
+````
+
+Expected results on the supplied synthetic snapshots:
+
+| Check | January 2027 | February 2027 |
+|---|---:|---:|
+| Asset rows | 6 | 6 |
+| Invoice lines in month | 7 | 1 |
+| Exception rows | 7 | 5 |
+| Missing invoice flags | 1 | 3 |
+
+Notice DEV-02: the active SIM has a February invoice but no January invoice. An unrestricted join would incorrectly clear the January missing-invoice flag. DEV-06 demonstrates a second pitfall: two invoice line IDs can belong to one device, so counting device rows after joining to invoices can overstate the asset count.
+
+To validate a real old-versus-new migration, first agree the meaning of each metric and the effective date of each input. Compare record counts and amount totals by billing month, then compare source keys and rows to classify missing records, duplicates, changed values and agreed business-definition changes. Only after resolving differences and checking source completeness should the team approve cutover. These are recommended production checks, not capabilities implemented by this prototype.
+
+The five unit tests and both CLI runs were checked against the supplied fixtures. Generated JSON reports are local comparison artifacts and should not be committed.
