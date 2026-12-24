@@ -2,7 +2,7 @@
 
 [![Python tests](https://github.com/BRAHMAREDDY-MADDIREDDY/connected-fleet-reconciliation/workflows/Python%20tests/badge.svg?branch=main&event=push)](https://github.com/BRAHMAREDDY-MADDIREDDY/connected-fleet-reconciliation/actions/workflows/tests.yml)
 
-An AI-assisted learning prototype that reconciles device, SIM, customer and invoice records across four invented sources. Given a billing month, it produces a JSON exception report with a source identifier for every finding. It does not repair or change records.
+A reproducible data quality learning prototype that reconciles device, SIM, customer and invoice records across four invented sources. Given a billing month, it produces a JSON exception report with a source identifier for every finding. It does not repair or change records.
 
 **Provenance:** This project and all input data were created with OpenAI assistant assistance. It uses no CLS/MDA records, real device or SIM identifiers, subscriber information, or invoices. It is not affiliated with any employer. Results below are observed fixture behavior, not business impact or production benchmarks.
 
